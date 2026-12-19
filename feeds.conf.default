@@ -6,7 +6,11 @@ src-git honk https://github.com/kenzok8/openwrt-honk
 src-git kenzok https://github.com/kenzok8/small-package.git
 src-git jell https://github.com/kenzok8/jell.git
 src-git vantage https://github.com/anothaDev/luci-theme-vantage.git
-src-git adg https://github.com/MinimaxFlora/luci-app-adguardhome.git
+# 【2026-12-19 禁用 adg feed 扫描】该仓库 Makefile 末行签名注释会被 OpenWrt scan.mk 的
+# grep 误命中，导致 feeds install 阶段 .files-packageinfo.mk 生成失败、整个步骤 exit 1。
+# AdGuardHome 改由 Scripts/Packages.sh 直接 clone 到 package/luci-app-adguardhome（等同
+# immortalwrt 四版本线的做法），包仍进固件；设备端软件源由 CONFIG_FEED_adg=n 控制。
+# src-git adg https://github.com/MinimaxFlora/luci-app-adguardhome.git
 #src-git video https://github.com/openwrt/video.git
 #src-git pon_drivers https://github.com/pbs05/openwrt-pon-drivers.git
 #src-git pon_userspace https://github.com/pbs05/openwrt-pon-userspace.git
