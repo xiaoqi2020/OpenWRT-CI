@@ -344,7 +344,7 @@ jobs:
             登录地址：${{env.WRT_IP}}
             登录密码：12345678
 
-            WIFI名称：${{env.WRT_SSID}}
+            WIFI名称：OWRT-Xiaomi-机型名称-频段名称，例如 OWRT-Xiaomi-BE7000-2.4G
             WIFI密码：${{env.WRT_WORD}}
 
             内核版本：${{env.WRT_KVER}}
