@@ -11,12 +11,9 @@ find ./feeds/luci/modules/luci-mod-system/ -type f -name "flash.js" -exec sed -i
 #添加编译日期标识
 find ./feeds/luci/modules/luci-mod-status/ -type f -name "10_system.js" -exec sed -i "s/(\(luciversion || ''\))/(\1) + (' \/ $WRT_MARK-$WRT_DATE')/g" {} +
 
-#修改默认WIFI账号密码
-WIFI_UC="./package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc"
-ROUTER_TOOL="./package/emortal/luci-app-router-tool/root/etc/config/router-tool"
-for file in "$ROUTER_TOOL" "$WIFI_UC"; do
-	[ -f "$file" ] && sed -i "s/ssid '.*'/ssid '$WRT_SSID'/g; s/key '.*'/key '$WRT_WORD'/g" "$file"
-done
+#默认WIFI命名统一由 wifi-scripts/mac80211.uc 动态生成：OWRT-品牌名-机型-频段
+#（如 OWRT-Xiaomi-BE7000-2.4G / OWRT-Xiaomi-BE10000-5.2G，默认密码 12345678）
+#不再向 /etc/config/router-tool 注入固定 preset，避免覆盖机型段导致两项目命名不一致。
 
 CFG_FILE="./package/base-files/files/bin/config_generate"
 #修改默认IP地址
